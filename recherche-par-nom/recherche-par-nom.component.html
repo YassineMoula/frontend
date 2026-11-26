@@ -1,0 +1,51 @@
+<div class="container">
+    @if(errorMessage) {
+        <div class="alert alert-danger" role="alert">{{errorMessage}}</div>
+    }
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-10">
+            <div class="mb-2">
+                <label for="nomClinique" class="form-label">Nom de clinique en tapant</label>
+                <input id="nomClinique" type="text" class="form-control"
+                       [(ngModel)]="nomClinique" name="nomClinique" autofocus>
+            </div>
+
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nom</th>
+                                    <th>Adresse</th>
+                                    <th>Téléphone</th>
+                                    <th>Date Création</th>
+                                    <th>TypeClinique</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for(clinique of cliniques | searchFilter: nomClinique; track clinique.idClinique) {
+                                    <tr>
+                                        <td>{{clinique.idClinique}}</td>
+                                        <td>{{clinique.nomClinique}}</td>
+                                        <td>{{clinique.adresse}}</td>
+                                        <td>{{clinique.telephone}}</td>
+                                        <td>{{clinique.dateCreation | date:'dd/MM/yyyy'}}</td>
+                                        <td>{{clinique.typeClinique.nomtype}}</td>
+                                    </tr>
+                                } @empty {
+                                    @if(nomClinique.trim()) {
+                                    <tr>
+                                        <td colspan="6" class="text-center">Aucune clinique trouvée.</td>
+                                    </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="container">
+    @if(errorMessage) {
+        <div class="alert alert-danger" role="alert">{{errorMessage}}</div>
+    }
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+                <app-update-typeclinique
+                    [typeClinique]="updatedTypeClinique"
+                    (typeCliniqueUpdated)="typeCliniqueUpdated($event)"
+                    [ajout]="ajout">
+                </app-update-typeclinique>
+            </div>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nom TypeClinique</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                @for(type of typeCliniques; track type.idtype)
+                {
+                <tbody>
+                    <tr>
+                        <td>{{type.idtype}}</td>
+                        <td>{{type.nomtype}}</td>
+                        <td><button class="btn btn-success" (click)="updateTypeClinique(type)">Editer</button></td>
+                        <td><button class="btn btn-danger" (click)="supprimerTypeClinique(type)">Supprimer</button></td>
+                    </tr>
+                </tbody>
+                }
+            </table>
+        </div>
+    </div>
+</div>
+

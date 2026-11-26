@@ -1,0 +1,55 @@
+<div class="container">
+    @if(errorMessage) {
+        <div class="alert alert-danger" role="alert">{{errorMessage}}</div>
+    }
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <h2 class="mb-3">Recherche par TypeClinique</h2>
+
+            <div class="row align-items-end mb-4">
+                <div class="col-sm-6 col-md-5">
+                    <label for="typeClinique" class="form-label">Type de clinique</label>
+                    <select id="typeClinique" name="typeClinique" class="form-select"
+                            [(ngModel)]="selectedTypeCliniqueId">
+                        <option [ngValue]="null">Choisir un type</option>
+                        @for(type of typeCliniques; track type.idtype) {
+                            <option [ngValue]="type.idtype">{{type.nomtype}}</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto mt-2 mt-sm-0">
+                    <button type="button" class="btn btn-primary" (click)="rechercher()">Rechercher</button>
+                </div>
+            </div>
+
+            @if(cliniques.length > 0) {
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom</th>
+                                <th>Adresse</th>
+                                <th>Téléphone</th>
+                                <th>Date création</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for(clinique of cliniques; track clinique.idClinique) {
+                                <tr>
+                                    <td>{{clinique.idClinique}}</td>
+                                    <td>{{clinique.nomClinique}}</td>
+                                    <td>{{clinique.adresse}}</td>
+                                    <td>{{clinique.telephone}}</td>
+                                    <td>{{clinique.dateCreation | date:'dd/MM/yyyy'}}</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            } @else if(hasSearched) {
+                <p class="alert alert-info mb-0">Aucune clinique trouvée pour ce type.</p>
+            }
+        </div>
+    </div>
+</div>

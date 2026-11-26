@@ -1,0 +1,15 @@
+<form (ngSubmit)="saveTypeClinique()">
+    <div [hidden]="ajout">
+        <label for="idTypeClinique">ID Type Clinique</label>
+        <input id="idTypeClinique" type="number" [ngModel]="typeClinique.idtype" name="idTypeClinique" class="form-control w-25" readonly>
+    </div>
+    <div>
+        <label for="nomTypeClinique">Nom Type Clinique</label>
+        <input id="nomTypeClinique" type="text" [(ngModel)]="typeClinique.nomtype" name="nomTypeClinique" class="form-control" placeholder="Entrez un nom de type de clinique...">
+    </div>
+    <div class="mt-2">
+        <button type="submit" [disabled]="!typeClinique.nomtype || !typeClinique.nomtype.trim()" class="btn btn-success">
+            {{ajout ? 'Ajouter' : 'Modifier'}}
+        </button>
+    </div>
+</form>
